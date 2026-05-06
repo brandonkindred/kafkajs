@@ -138,6 +138,8 @@ module.exports = class BrokerPool {
       delete this.brokers[removedBroker.nodeId]
       this.metadataExpireAt = null
 
+      removedBroker.disconnect().catch(() => {})
+
       if (this.seedBroker.nodeId === removedBroker.nodeId) {
         this.seedBroker = shuffle(values(this.brokers))[0]
       }
